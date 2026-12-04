@@ -1,0 +1,77 @@
+const views = ["home", "log", "history", "settings"];
+
+function showView(name) {
+  views.forEach((v) => {
+    document.getElementById("view-" + v).classList.toggle("hidden", v !== name);
+  });
+  if (name === "home") renderHome();
+  if (name === "history") renderHistory();
+}
+
+function workoutLabel(w) {
+  const unit = Storage.getSettings().unit;
+  const weight = w.weight ? ` @ ${w.weight}${unit}` : "";
+  return `${w.exercise} - ${w.sets}x${w.reps}${weight}`;
+}
+
+function renderHome() {
+  const workouts = Storage.getWorkouts();
+  document.getElementById("stat-total").textContent = workouts.length;
+  const last = workouts[workouts.length - 1];
+  document.getElementById("stat-last").textContent = last ? last.date : "-";
+
+  const list = document.getElementById("recent-list");
+  list.innerHTML = "";
+  workouts.slice(-5).reverse().forEach((w) => {
+    const li = document.createElement("li");
+    li.textContent = workoutLabel(w);
+    list.appendChild(li);
+  });
+}
+
+function renderHistory() {
+  const workouts = Storage.getWorkouts();
+  const list = document.getElementById("history-list");
+  list.innerHTML = "";
+  workouts.forEach((w) => {
+    const li = document.createElement("li");
+    const text = document.createElement("span");
+    text.textContent = `${w.date}: ${workoutLabel(w)}`;
+    const del = document.createElement("button");
+    del.className = "delete-btn";
+    del.textContent = "Delete";
+    del.addEventListener("click", () => {
+      Storage.deleteWorkout(w.id);
+      renderHistory();
+    });
+    li.appendChild(text);
+    li.appendChild(del);
+    list.appendChild(li);
+  });
+}
+
+document.getElementById("log-form").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const data = new FormData(e.target);
+  Storage.addWorkout({
+    id: Date.now(),
+    date: data.get("date"),
+    exercise: data.get("exercise"),
+    sets: Number(data.get("sets")),
+    reps: Number(data.get("reps")),
+    weight: Number(data.get("weight")) || 0,
+  });
+  showView("history");
+});
+
+const unitSelect = document.getElementById("unit-select");
+unitSelect.value = Storage.getSettings().unit;
+unitSelect.addEventListener("change", () => {
+  Storage.saveSettings({ unit: unitSelect.value });
+});
+
+document.querySelectorAll(".nav-btn").forEach((btn) => {
+  btn.addEventListener("click", () => showView(btn.dataset.view));
+});
+
+showView("home");

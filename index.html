@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FitTrack</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1 class="logo">FitTrack</h1>
+    <nav class="nav">
+      <button class="nav-btn" data-view="home">Home</button>
+      <button class="nav-btn" data-view="log">Log</button>
+      <button class="nav-btn" data-view="history">History</button>
+      <button class="nav-btn" data-view="settings">Settings</button>
+    </nav>
+  </header>
+
+  <main id="app">
+    <section id="view-home" class="view">
+      <h2>Welcome back</h2>
+      <div class="cards">
+        <div class="card">
+          <span class="card-label">Total workouts</span>
+          <span class="card-value" id="stat-total">0</span>
+        </div>
+        <div class="card">
+          <span class="card-label">Last workout</span>
+          <span class="card-value" id="stat-last">-</span>
+        </div>
+      </div>
+      <h3>Recent</h3>
+      <ul class="list" id="recent-list"></ul>
+    </section>
+
+    <section id="view-log" class="view hidden">
+      <h2>Log a workout</h2>
+      <form id="log-form" class="form">
+        <label>Date
+          <input type="date" name="date" required>
+        </label>
+        <label>Exercise
+          <input type="text" name="exercise" placeholder="Bench press" required>
+        </label>
+        <div class="row">
+          <label>Sets
+            <input type="number" name="sets" required>
+          </label>
+          <label>Reps
+            <input type="number" name="reps" required>
+          </label>
+          <label>Weight
+            <input type="number" name="weight" step="0.5">
+          </label>
+        </div>
+        <button type="submit" class="btn">Save workout</button>
+      </form>
+    </section>
+
+    <section id="view-history" class="view hidden">
+      <h2>History</h2>
+      <ul class="list" id="history-list"></ul>
+    </section>
+
+    <section id="view-settings" class="view hidden">
+      <h2>Settings</h2>
+      <form class="form">
+        <label>Weight unit
+          <select id="unit-select">
+            <option value="kg">kg</option>
+            <option value="lb">lb</option>
+          </select>
+        </label>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">FitTrack v0.1.0</footer>
+
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
