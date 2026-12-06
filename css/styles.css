@@ -95,6 +95,11 @@ body {
   justify-content: space-between;
 }
 
+.list .empty {
+  color: var(--muted);
+  justify-content: center;
+}
+
 .form {
   display: flex;
   flex-direction: column;

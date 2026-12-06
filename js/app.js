@@ -33,6 +33,10 @@ function renderHistory() {
   const workouts = Storage.getWorkouts();
   const list = document.getElementById("history-list");
   list.innerHTML = "";
+  if (workouts.length === 0) {
+    list.innerHTML = '<li class="empty">No workouts logged yet.</li>';
+    return;
+  }
   workouts.forEach((w) => {
     const li = document.createElement("li");
     const text = document.createElement("span");
