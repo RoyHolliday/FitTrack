@@ -138,7 +138,11 @@ body {
 }
 
 .btn:hover {
-  background: #1f5fe0;
+  background: #245bd1;
+}
+
+.nav-btn:hover {
+  color: var(--text);
 }
 
 .delete-btn {
