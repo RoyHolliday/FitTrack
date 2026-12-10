@@ -45,6 +45,7 @@ function renderHistory() {
     del.className = "delete-btn";
     del.textContent = "Delete";
     del.addEventListener("click", () => {
+      if (!confirm("Delete this workout?")) return;
       Storage.deleteWorkout(w.id);
       renderHistory();
     });
