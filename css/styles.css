@@ -145,6 +145,11 @@ body {
   color: var(--text);
 }
 
+.nav-btn.active {
+  color: var(--accent);
+  font-weight: 600;
+}
+
 .delete-btn {
   background: none;
   border: none;

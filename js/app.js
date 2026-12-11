@@ -4,6 +4,9 @@ function showView(name) {
   views.forEach((v) => {
     document.getElementById("view-" + v).classList.toggle("hidden", v !== name);
   });
+  document.querySelectorAll(".nav-btn").forEach((btn) => {
+    btn.classList.toggle("active", btn.dataset.view === name);
+  });
   if (name === "home") renderHome();
   if (name === "history") renderHistory();
 }
