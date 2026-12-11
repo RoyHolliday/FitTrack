@@ -69,6 +69,7 @@ document.getElementById("log-form").addEventListener("submit", (e) => {
     reps: Number(data.get("reps")),
     weight: Number(data.get("weight")) || 0,
   });
+  e.target.reset();
   showView("history");
 });
 
