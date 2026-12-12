@@ -17,6 +17,10 @@ function workoutLabel(w) {
   return `${w.exercise} - ${w.sets}x${w.reps}${weight}`;
 }
 
+function setDefaultDate() {
+  document.querySelector('#log-form input[name="date"]').value = new Date().toISOString().slice(0, 10);
+}
+
 function renderHome() {
   const workouts = Storage.getWorkouts();
   document.getElementById("stat-total").textContent = workouts.length;
@@ -70,6 +74,7 @@ document.getElementById("log-form").addEventListener("submit", (e) => {
     weight: Number(data.get("weight")) || 0,
   });
   e.target.reset();
+  setDefaultDate();
   showView("history");
 });
 
@@ -83,4 +88,5 @@ document.querySelectorAll(".nav-btn").forEach((btn) => {
   btn.addEventListener("click", () => showView(btn.dataset.view));
 });
 
+setDefaultDate();
 showView("home");
