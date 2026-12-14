@@ -11,6 +11,15 @@ function showView(name) {
   if (name === "history") renderHistory();
 }
 
+function formatDate(iso) {
+  const [y, m, d] = iso.split("-").map(Number);
+  return new Date(y, m - 1, d).toLocaleDateString(undefined, {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+  });
+}
+
 function workoutLabel(w) {
   const unit = Storage.getSettings().unit;
   const weight = w.weight ? ` @ ${w.weight}${unit}` : "";
@@ -25,7 +34,7 @@ function renderHome() {
   const workouts = Storage.getWorkouts();
   document.getElementById("stat-total").textContent = workouts.length;
   const last = workouts[workouts.length - 1];
-  document.getElementById("stat-last").textContent = last ? last.date : "-";
+  document.getElementById("stat-last").textContent = last ? formatDate(last.date) : "-";
 
   const list = document.getElementById("recent-list");
   list.innerHTML = "";
@@ -47,7 +56,7 @@ function renderHistory() {
   workouts.forEach((w) => {
     const li = document.createElement("li");
     const text = document.createElement("span");
-    text.textContent = `${w.date}: ${workoutLabel(w)}`;
+    text.textContent = `${formatDate(w.date)}: ${workoutLabel(w)}`;
     const del = document.createElement("button");
     del.className = "delete-btn";
     del.textContent = "Delete";
