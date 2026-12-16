@@ -27,7 +27,9 @@ function workoutLabel(w) {
 }
 
 function setDefaultDate() {
-  document.querySelector('#log-form input[name="date"]').value = new Date().toISOString().slice(0, 10);
+  const now = new Date();
+  now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+  document.querySelector('#log-form input[name="date"]').value = now.toISOString().slice(0, 10);
 }
 
 function renderHome() {
