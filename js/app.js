@@ -48,7 +48,9 @@ function renderHome() {
 }
 
 function renderHistory() {
-  const workouts = Storage.getWorkouts();
+  const workouts = Storage.getWorkouts()
+    .slice()
+    .sort((a, b) => b.date.localeCompare(a.date));
   const list = document.getElementById("history-list");
   list.innerHTML = "";
   if (workouts.length === 0) {
