@@ -37,6 +37,8 @@ function renderHome() {
   document.getElementById("stat-total").textContent = workouts.length;
   const last = workouts[workouts.length - 1];
   document.getElementById("stat-last").textContent = last ? formatDate(last.date) : "-";
+  const volume = workouts.reduce((sum, w) => sum + w.sets * w.reps * w.weight, 0);
+  document.getElementById("stat-volume").textContent = `${Math.round(volume)} ${Storage.getSettings().unit}`;
 
   const list = document.getElementById("recent-list");
   list.innerHTML = "";
