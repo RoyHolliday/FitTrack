@@ -56,12 +56,14 @@ body {
 
 .cards {
   display: flex;
+  flex-wrap: wrap;
   gap: 16px;
   margin-bottom: 24px;
 }
 
 .card {
   flex: 1;
+  min-width: 140px;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 8px;
