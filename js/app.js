@@ -39,6 +39,10 @@ function renderHome() {
   document.getElementById("stat-last").textContent = last ? formatDate(last.date) : "-";
   const volume = workouts.reduce((sum, w) => sum + w.sets * w.reps * w.weight, 0);
   document.getElementById("stat-volume").textContent = `${Math.round(volume)} ${Storage.getSettings().unit}`;
+  const weekAgo = new Date();
+  weekAgo.setDate(weekAgo.getDate() - 7);
+  const thisWeek = workouts.filter((w) => new Date(w.date) >= weekAgo).length;
+  document.getElementById("stat-week").textContent = thisWeek;
 
   const list = document.getElementById("recent-list");
   list.innerHTML = "";
