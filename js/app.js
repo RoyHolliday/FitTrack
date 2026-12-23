@@ -91,6 +91,7 @@ document.getElementById("log-form").addEventListener("submit", (e) => {
     sets: Number(data.get("sets")),
     reps: Number(data.get("reps")),
     weight: Number(data.get("weight")) || 0,
+    notes: data.get("notes").trim(),
   });
   e.target.reset();
   setDefaultDate();
