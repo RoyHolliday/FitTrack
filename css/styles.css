@@ -97,6 +97,10 @@ body {
   justify-content: space-between;
 }
 
+.notes {
+  color: var(--muted);
+}
+
 .list .empty {
   color: var(--muted);
   justify-content: center;

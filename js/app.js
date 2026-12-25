@@ -67,6 +67,13 @@ function renderHistory() {
     const li = document.createElement("li");
     const text = document.createElement("span");
     text.textContent = `${formatDate(w.date)}: ${workoutLabel(w)}`;
+    if (w.notes) {
+      const notes = document.createElement("small");
+      notes.className = "notes";
+      notes.textContent = w.notes;
+      text.appendChild(document.createElement("br"));
+      text.appendChild(notes);
+    }
     const del = document.createElement("button");
     del.className = "delete-btn";
     del.textContent = "Delete";
