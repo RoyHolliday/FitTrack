@@ -9,6 +9,7 @@ function showView(name) {
   });
   if (name === "home") renderHome();
   if (name === "history") renderHistory();
+  if (name === "log") renderExerciseOptions();
 }
 
 function formatDate(iso) {
@@ -24,6 +25,13 @@ function workoutLabel(w) {
   const unit = Storage.getSettings().unit;
   const weight = w.weight ? ` @ ${w.weight}${unit}` : "";
   return `${w.exercise} - ${w.sets}x${w.reps}${weight}`;
+}
+
+function renderExerciseOptions() {
+  const names = [...new Set(Storage.getWorkouts().map((w) => w.exercise))];
+  document.getElementById("exercise-options").innerHTML = names
+    .map((n) => `<option value="${n}"></option>`)
+    .join("");
 }
 
 function setDefaultDate() {
