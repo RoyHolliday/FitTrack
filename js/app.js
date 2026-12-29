@@ -29,9 +29,13 @@ function workoutLabel(w) {
 
 function renderExerciseOptions() {
   const names = [...new Set(Storage.getWorkouts().map((w) => w.exercise))];
-  document.getElementById("exercise-options").innerHTML = names
-    .map((n) => `<option value="${n}"></option>`)
-    .join("");
+  const datalist = document.getElementById("exercise-options");
+  datalist.innerHTML = "";
+  names.forEach((n) => {
+    const opt = document.createElement("option");
+    opt.value = n;
+    datalist.appendChild(opt);
+  });
 }
 
 function setDefaultDate() {
