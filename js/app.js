@@ -89,6 +89,7 @@ function renderHistory() {
     const del = document.createElement("button");
     del.className = "delete-btn";
     del.textContent = "Delete";
+    del.setAttribute("aria-label", `Delete ${w.exercise}`);
     del.addEventListener("click", () => {
       if (!confirm("Delete this workout?")) return;
       Storage.deleteWorkout(w.id);
