@@ -23,7 +23,7 @@ function formatDate(iso) {
 
 function workoutLabel(w) {
   const unit = Storage.getSettings().unit;
-  const weight = w.weight ? ` @ ${w.weight}${unit}` : "";
+  const weight = w.weight ? ` @ ${+w.weight.toFixed(1)}${unit}` : "";
   return `${w.exercise} - ${w.sets}x${w.reps}${weight}`;
 }
 
